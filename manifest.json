@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Anti/ad",
+  "version": "1.0",
+  "description": "Chặn quảng cáo siêu nhẹ tập trung vào Trang chính & YouTube.",
+  "icons": {
+    "16": "sieuxe.jpg",
+    "48": "sieuxe.jpg",
+    "128": "sieuxe.jpg"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Anti/ad",
+    "default_icon": {
+      "16": "sieuxe.jpg",
+      "48": "sieuxe.jpg",
+      "128": "sieuxe.jpg"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["youtube.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

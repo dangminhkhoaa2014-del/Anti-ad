@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti/ad</title>
+  <style>
+    :root {
+      --bg-dark: #070d16;
+      --bg-card: rgba(11, 22, 38, 0.9);
+      --grid-line: rgba(0, 149, 255, 0.12);
+      --cyan: #0095ff;
+      --cyan-bright: #38bdf8;
+      --cyan-glow: rgba(0, 149, 255, 0.35);
+      --text-main: #e6f2ff;
+      --text-muted: #7da0c4;
+      --off-color: #475569;
+      --border: rgba(0, 149, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      width: 330px;
+      min-height: 407px;
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 12, 22, 0.85);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--cyan-bright);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .badge-ver {
+      font-size: 11px;
+      color: var(--cyan-bright);
+      background: rgba(0, 149, 255, 0.14);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .tab-content.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .power-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .power-btn {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      background: radial-gradient(circle at 35% 30%, rgba(0, 149, 255, 0.28), rgba(7, 15, 28, 0.95));
+      color: var(--cyan-bright);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px var(--cyan-glow);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .power-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 32px rgba(0, 149, 255, 0.5);
+    }
+
+    .power-btn.off {
+      border-color: var(--off-color);
+      background: rgba(18, 24, 36, 0.9);
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    .power-btn svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .status-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan-bright);
+      letter-spacing: 0.3px;
+    }
+
+    .status-text.paused {
+      color: #94a3b8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cyan-bright);
+    }
+
+    .yt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .yt-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .yt-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .yt-toggle-btn {
+      min-width: 68px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--cyan);
+      background: rgba(0, 149, 255, 0.2);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .yt-toggle-btn.off {
+      border-color: var(--off-color);
+      background: rgba(30, 41, 59, 0.75);
+      color: #94a3b8;
+    }
+
+    .yt-note {
+      background: rgba(0, 149, 255, 0.08);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      background: rgba(6, 12, 22, 0.94);
+    }
+
+    .nav-btn {
+      padding: 11px 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--cyan-bright);
+      background: rgba(0, 149, 255, 0.14);
+      box-shadow: inset 0 -2px 0 var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Anti/ad</span>
+    </div>
+    <span class="badge-ver">MV3 · 57 RULES</span>
+  </div>
+
+  <!-- TAB 1: HOME -->
+  <div id="tab-home" class="tab-content active">
+    <div class="power-wrapper">
+      <button id="powerBtn" class="power-btn" type="button" title="Toggle Protection" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v10"></path>
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        </svg>
+      </button>
+      <div id="statusText" class="status-text">Protection enabled</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">On this page</div>
+        <div id="pageBlockedCount" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">All time</div>
+        <div id="totalBlockedCount" class="stat-value">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: YOUTUBE -->
+  <div id="tab-youtube" class="tab-content">
+    <div class="yt-card">
+      <div>
+        <div class="yt-title">YouTube Ad Shield</div>
+        <div id="ytStatusDesc" class="yt-desc">Đang bật ẩn banner, thẻ tài trợ và bỏ qua quảng cáo video.</div>
+      </div>
+      <button id="ytToggleBtn" class="yt-toggle-btn" type="button" aria-pressed="true">ON</button>
+    </div>
+
+    <div class="yt-note">
+      Bấm <b>OFF</b> để tạm tắt tính năng dọn quảng cáo giao diện trên YouTube ngay lập tức.
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="nav-bar">
+    <button id="homeTabBtn" class="nav-btn active" type="button" data-tab="home">HOME</button>
+    <button id="ytTabBtn" class="nav-btn" type="button" data-tab="youtube">YOUTUBE</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
