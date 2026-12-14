@@ -1,2 +1,2 @@
 # Anti-ad
-A best blockad in the world!!!
+A best adblock in the world!!!
